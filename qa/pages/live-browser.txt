@@ -1,0 +1,14 @@
+> kirinet-portfolio-edition@1.0.0 test:pages
+> playwright test --config playwright.pages.config.ts
+
+
+Running 4 tests using 1 worker
+
+(node:4764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\pages\deployment.spec.ts:28:1 › public entry, avatars, scoped worker and all resources load beneath the repository prefix (6.7s)
+  ok 2 tests\pages\deployment.spec.ts:42:1 › cold direct links restore the clean route and query; reload works without a server rewrite (8.2s)
+  ok 3 tests\pages\deployment.spec.ts:59:1 › IndexedDB, uploaded images, music/video and Range remain functional after reload and complete network loss (8.6s)
+  ok 4 tests\pages\deployment.spec.ts:86:1 › the deployed origin survives a complete browser restart while offline (6.5s)
+
+  4 passed (31.2s)

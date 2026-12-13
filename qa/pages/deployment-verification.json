@@ -1,0 +1,83 @@
+{
+  "status": "DEPLOYED / PUBLIC VERIFIED",
+  "verification_date": "2026-12-13",
+  "url": "https://kirito-ai32.github.io/KiriNet-Portfolio-Edition/",
+  "branch": "codex/portfolio-edition",
+  "application_source_commit": "615b28dd5d0fe50105ef06c8f097fde7326f3140",
+  "workflow": {
+    "run": 49128530901,
+    "url": "https://github.com/Kirito-ai32/KiriNet-Portfolio-Edition/actions/runs/49128530901",
+    "jobs": [
+      {
+        "id": 151126711805,
+        "name": "build",
+        "conclusion": "success"
+      },
+      {
+        "id": 151128283976,
+        "name": "deploy",
+        "conclusion": "success"
+      },
+      {
+        "id": 151128352848,
+        "name": "public-verification",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "public_http": {
+    "entry": 200,
+    "metadata": 200,
+    "source_commit_matched": true,
+    "base_path": "/KiriNet-Portfolio-Edition/",
+    "cache": "kirinet-portfolio:/KiriNet-Portfolio-Edition/:c9b924bd1385385e"
+  },
+  "checks": {
+    "unit": 20,
+    "core": 61,
+    "static_http": 2,
+    "root_browser": 15,
+    "prefix_browser": 15,
+    "pages_local_acceptance": 4,
+    "pages_live_ci": 4,
+    "pages_live_windows_chrome": 4,
+    "typescript": "pass",
+    "eslint_errors": 0,
+    "eslint_inherited_warnings": 4,
+    "root_manifest": "pass",
+    "prefix_manifest": "pass"
+  },
+  "public_scenarios": [
+    "entry/resources/avatars",
+    "source identity",
+    "scoped controlling worker",
+    "cold deep route/query/fragment with no worker",
+    "reload",
+    "IndexedDB text and Blob image persistence",
+    "actual music/video playback",
+    "fully offline reload/send/reload",
+    "cached Range 206",
+    "390x844 mobile layout",
+    "complete browser restart while offline"
+  ],
+  "limitations": [
+    "Cold deep link starts with Pages custom HTTP 404 before entry HTTP 200 and clean route restoration",
+    "First complete online load is required for offline use",
+    "Browser storage eviction/clearing removes local data",
+    "No physical Android/iPhone or Safari/Firefox QA"
+  ],
+  "original_project_modified": false,
+  "archive_modified": false,
+  "production_contacted": false,
+  "dependency_versions_changed": false,
+  "new_kiri_customization_work_percent": 0,
+  "screenshots": [
+    "qa/screenshots/pages-live-desktop.png",
+    "qa/screenshots/pages-live-mobile-offline.png"
+  ],
+  "evidence": [
+    "qa/pages-live-results.json",
+    "qa/pages/live-browser.txt",
+    "qa/pages/local-summary.json"
+  ]
+}

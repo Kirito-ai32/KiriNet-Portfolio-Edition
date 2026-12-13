@@ -52,9 +52,35 @@ For live acceptance, set only `PORTFOLIO_TEST_URL` to the live URL and run `npm 
 
 ## Verification Record
 
-Local checks and deployment/public acceptance receipts are recorded under `qa/pages/`. The final deployment/run URLs and exact results are added only after they have actually completed. A configured workflow alone is not a successful deployment.
+**DEPLOYED / PUBLIC VERIFIED**, 2026-12-13. The published application is source commit `615b28dd5d0fe50105ef06c8f097fde7326f3140` on `codex/portfolio-edition`.
 
-No physical Android/iPhone QA is claimed. Browser storage/codec/permission limits from the original Portfolio report still apply. GitHub Pages uses its own browser origin, so localhost messages are neither migrated nor overwritten. All verification messages/files belong only to disposable browser profiles and are never written back to a server or committed into the seed.
+[GitHub Actions run 49128530901](https://github.com/Kirito-ai32/KiriNet-Portfolio-Edition/actions/runs/49128530901) completed successfully: `build`, `deploy` and `public-verification`. The public entry returned HTTP 200; its `deployment.json` independently matched that exact source commit and cache `kirinet-portfolio:/KiriNet-Portfolio-Edition/:c9b924bd1385385e`.
+
+| Check | Result |
+| --- | --- |
+| Unit / existing core / static HTTP | 20 / 61 / 2 passed |
+| Root browser regression | 15 passed |
+| Repository-prefix browser regression | 15 passed |
+| Pages-specific local acceptance | 4 passed |
+| Actual public Pages acceptance, Linux Chromium CI | 4 passed |
+| Independent public Pages acceptance, Windows Chrome | 4 passed, 31.2 seconds |
+| TypeScript | Passed |
+| ESLint | 0 errors; 4 inherited warnings |
+| Root and prefix build manifests | Verified |
+
+Both public browser runs checked resources, worker scope, clean cold deep links including query/fragment, reload, IndexedDB text/image persistence, actual audio/video playback, fully disconnected reload and sending, cached Range 206 bytes, mobile-width overflow, and a complete browser close/reopen while offline. The cold route test starts with no controlling worker; it does not hide Pages' initial HTTP 404 behind an existing worker. Desktop and mobile screenshots from the actual public site were inspected and are retained below.
+
+- [Deployment receipt](qa/pages/deployment-verification.json).
+- [Independent public browser JSON](qa/pages-live-results.json) and [text output](qa/pages/live-browser.txt).
+- [Public desktop screenshot](qa/screenshots/pages-live-desktop.png).
+- [Public mobile/offline screenshot](qa/screenshots/pages-live-mobile-offline.png).
+- Local preflight receipts remain under `qa/pages/`; `local-summary.json` deliberately records its earlier pre-deployment state, not the final deployment outcome.
+
+Only documentation/receipts may follow the verified application commit without a new deployment (`[skip ci]`). Runtime changes trigger the complete workflow. Local Windows and Linux build cache digests can differ; the deployed identity above is the actual Linux CI artifact, not a claim of cross-platform byte-for-byte output.
+
+No physical Android/iPhone QA or Safari/Firefox validation is claimed. Browser storage/codec/permission limits from the original Portfolio report still apply. Offline use requires the initial complete load and the Ready offline indicator; clearing site storage removes the local demo changes/cache. GitHub Pages uses its own browser origin, so localhost messages are neither migrated nor overwritten. All verification messages/files belong only to disposable browser profiles and are never written back to a server or committed into the seed.
+
+Completed test profiles, Metro/Expo caches and the duplicate intermediate export were removed only inside this Portfolio workspace: **293,104,016 logical bytes**; observed free-space increase **303,611,904 bytes** (not an exact attribution on a running system). Both ready builds, dependencies, receipts and screenshots were preserved, and both build manifests passed verification again after cleanup. See [cleanup receipt](qa/pages/cleanup.json). The Archive remains clean at `dafb798a285ccebd6ad1699536a18868fc270e37`; the protected local registry's SHA-256 is unchanged.
 
 ## References
 

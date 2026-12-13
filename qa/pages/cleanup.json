@@ -1,0 +1,48 @@
+{
+  "owned_generated_only": true,
+  "test_processes_finished": true,
+  "origin": "Completed Portfolio Playwright profiles, Expo/Metro caches, duplicate Expo export and temporary test outputs",
+  "removed": [
+    {
+      "path": "qa/.profiles",
+      "logical_bytes_removed": 86945660,
+      "absent": true
+    },
+    {
+      "path": "qa/.pages-profiles",
+      "logical_bytes_removed": 164369506,
+      "absent": true
+    },
+    {
+      "path": "frontend/.metro-cache",
+      "logical_bytes_removed": 30120183,
+      "absent": true
+    },
+    {
+      "path": "frontend/.expo",
+      "logical_bytes_removed": 7976,
+      "absent": true
+    },
+    {
+      "path": "frontend/dist",
+      "logical_bytes_removed": 11660601,
+      "absent": true
+    },
+    {
+      "path": "frontend/test-results",
+      "logical_bytes_removed": 45,
+      "absent": true
+    },
+    {
+      "path": "frontend/test-results-pages",
+      "logical_bytes_removed": 45,
+      "absent": true
+    }
+  ],
+  "logical_bytes_removed": 293104016,
+  "observed_free_space_delta": 303611904,
+  "dependencies_preserved": true,
+  "root_ready_build_preserved": true,
+  "pages_ready_build_preserved": true,
+  "original_project_changed": false
+}
