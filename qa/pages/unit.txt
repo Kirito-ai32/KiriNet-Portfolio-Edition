@@ -2,30 +2,31 @@
 > kirinet-portfolio-edition@1.0.0 test
 > node --import tsx --test tests/*.test.ts
 
-✔ actual administrative parsers accept local grant, capabilities and status (255.5377ms)
-✔ local resource paths are unchanged and Pages resources receive exactly one prefix (324.9924ms)
-✔ the real Pages fallback and index bootstrap preserve route, query and fragment (2.2998ms)
-✔ route restoration never escapes the application scope or creates an external redirect (2.2167ms)
-✔ the deployed worker cleans only its own cache namespace and ignores other apps (25.4564ms)
-✔ seed is populated and fully synthetic; direct conversations and Updates are visible (54.6848ms)
-✔ send, UUID replay, edit, reaction, reply, forward and tombstone survive authoritative reads (16.6192ms)
-✔ ordinary account cannot modify another user message or publish to Updates (3.8189ms)
-✔ account membership, stale sessions, foreign profiles and external endpoints fail closed (8.3534ms)
-✔ rollback leaves no partial world mutation (4.5241ms)
-✔ concurrent providers serialize writes without lost messages (20.5508ms)
-✔ folders and controls persist with CAS, private account preferences stay separate (5.5975ms)
-✔ reset removes messages, files and session preferences without external storage (2.9195ms)
-✔ demo Control Center uses local confirmation, reviews cases and records atomic audit (7.0494ms)
-✔ Updates Studio media edits, CAS and receipts retain the existing publication contract (9.1276ms)
-✔ local upload ownership and execution-time guards prevent cross-account overwrites (3.0421ms)
-✔ conversation removal is atomic, idempotent and cannot resurrect old history (9.3352ms)
-✔ self-only conversation removal preserves the other account and never restores cleared history (6.7473ms)
-✔ UUID recovery respects tombstones while a committed forward remains recoverable after source deletion (9.3512ms)
-ℹ tests 19
+✔ actual administrative parsers accept local grant, capabilities and status (226.0268ms)
+✔ an empty avatar/media reference never becomes the current browser document URL (1.269ms)
+✔ local resource paths are unchanged and Pages resources receive exactly one prefix (282.0022ms)
+✔ the real Pages fallback and index bootstrap preserve route, query and fragment (1.9322ms)
+✔ route restoration never escapes the application scope or creates an external redirect (3.0936ms)
+✔ the deployed worker cleans only its own cache namespace and ignores other apps (32.5763ms)
+✔ seed is populated and fully synthetic; direct conversations and Updates are visible (100.1999ms)
+✔ send, UUID replay, edit, reaction, reply, forward and tombstone survive authoritative reads (17.8434ms)
+✔ ordinary account cannot modify another user message or publish to Updates (2.6367ms)
+✔ account membership, stale sessions, foreign profiles and external endpoints fail closed (2.1789ms)
+✔ rollback leaves no partial world mutation (3.4904ms)
+✔ concurrent providers serialize writes without lost messages (11.0822ms)
+✔ folders and controls persist with CAS, private account preferences stay separate (4.2039ms)
+✔ reset removes messages, files and session preferences without external storage (5.6828ms)
+✔ demo Control Center uses local confirmation, reviews cases and records atomic audit (6.9529ms)
+✔ Updates Studio media edits, CAS and receipts retain the existing publication contract (10.2154ms)
+✔ local upload ownership and execution-time guards prevent cross-account overwrites (2.9077ms)
+✔ conversation removal is atomic, idempotent and cannot resurrect old history (9.0262ms)
+✔ self-only conversation removal preserves the other account and never restores cleared history (7.3814ms)
+✔ UUID recovery respects tombstones while a committed forward remains recoverable after source deletion (5.202ms)
+ℹ tests 20
 ℹ suites 0
-ℹ pass 19
+ℹ pass 20
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1581.8888
+ℹ duration_ms 1466.8856

@@ -5,9 +5,17 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
 import { publicPath } from '../portfolio/deployment';
+import { resolveLocalMedia } from '../portfolio/media';
 const require = createRequire(import.meta.url);
 const { basePath, restoreScript, fallbackHtml } = require('../../tools/pages-routing.cjs');
 const base = '/KiriNet-Portfolio-Edition/';
+
+test('an empty avatar/media reference never becomes the current browser document URL', () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  Object.defineProperty(globalThis, 'location', { configurable: true, value: new URL('https://demo.invalid/settings') });
+  try { assert.equal(resolveLocalMedia(''), ''); }
+  finally { if (previous) Object.defineProperty(globalThis, 'location', previous); else delete (globalThis as any).location; }
+});
 
 test('local resource paths are unchanged and Pages resources receive exactly one prefix', () => {
   assert.equal(publicPath('/demo/image.svg'), '/demo/image.svg');

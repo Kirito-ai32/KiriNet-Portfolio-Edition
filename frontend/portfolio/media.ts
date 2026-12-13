@@ -22,6 +22,7 @@ export async function saveBlob(id: string, owner: string, blob: Blob, name: stri
   urls.set(id, URL.createObjectURL(blob)); return '/api/media-assets/' + id;
 }
 export function resolveLocalMedia(value: string) {
+  if (!value) return '';
   if (value.startsWith('/api/media-assets/')) return urls.get(value.split('/')[3]) || '';
   if (value.startsWith('/api/stickers/media/')) return publicPath('/demo/stickers/' + value.split('/').slice(-2).join('-') + '.svg');
   if (value.startsWith('/uploads/avatars/')) return publicPath('/demo/avatars/' + value.split('/').pop());
