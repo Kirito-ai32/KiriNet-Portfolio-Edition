@@ -2,6 +2,8 @@
 
 Prepared 2026-12-13. This report concerns only the separate Portfolio Edition, not the closed commercial messenger or Android releases.
 
+Subsequent hosting adaptation is tracked in [PAGES_DEPLOYMENT.md](PAGES_DEPLOYMENT.md). Statements below that no website hosting was enabled describe the initial Portfolio implementation pass, not the later GitHub Pages task.
+
 ## Release Gate
 
 **PUBLISHED / LOCALLY AND CLOUD VERIFIED.** Final local receipts, build-hash verification and the staged-content gate passed. Cloud verification below is an actually completed run, not merely a prepared workflow.

@@ -1,0 +1,26 @@
+
+> kirinet-portfolio-edition@1.0.0 test:browser
+> playwright test
+
+
+Running 15 tests using 1 worker
+
+(node:29400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\browser\portfolio.spec.ts:33:1 › real chat: send, edit, reply, reaction, pin, delete and persisted tombstone (10.7s)
+  ok  2 tests\browser\portfolio.spec.ts:52:1 › desktop, mobile, languages and account isolation use the same original screens (4.5s)
+  ok  3 tests\browser\portfolio.spec.ts:64:1 › Kiri Island reuses audio engine; playback and persistence work with all network offline (6.0s)
+  ok  4 tests\browser\portfolio.spec.ts:79:1 › Kiri Island local swipe, expanded player and queue operate in the browser (15.0s)
+  ok  5 tests\browser\portfolio.spec.ts:96:1 › offline precache supplies valid byte ranges for local media (2.2s)
+  ok  6 tests\browser\portfolio.spec.ts:105:1 › Control Center local confirmation opens real existing modules and audit (3.4s)
+  ok  7 tests\browser\portfolio.spec.ts:126:1 › Control Center users, real case workflow and own security use local provider contracts (3.5s)
+  ok  8 tests\browser\portfolio.spec.ts:150:1 › browser microphone recording produces a persisted playable voice Blob using a synthetic device (7.8s)
+  ok  9 tests\browser\portfolio.spec.ts:162:1 › folder edits and sticker favorites persist through reload (4.7s)
+  ok 10 tests\browser\portfolio.spec.ts:179:1 › image uploads use IndexedDB Blobs and a local video actually plays (4.4s)
+  ok 11 tests\browser\portfolio.spec.ts:195:1 › video, music and document attachments commit and a real browser download contains the original bytes (6.2s)
+  ok 12 tests\browser\portfolio.spec.ts:217:1 › forward UI, global chat search and read-only Updates use the existing screens (6.2s)
+  ok 13 tests\browser\portfolio.spec.ts:232:1 › existing swipe gestures pin/archive chats and reply without replacing original handlers (6.8s)
+  ok 14 tests\browser\portfolio.spec.ts:253:1 › profile autosave and reset operate on persistent fictional data (4.0s)
+  ok 15 tests\browser\portfolio.spec.ts:266:1 › a closed browser profile reopens the demo fully offline with its saved messages (8.0s)
+
+  15 passed (1.6m)

@@ -1,4 +1,5 @@
 import { all, database } from './database';
+import { publicPath } from './deployment';
 export type LocalBlob = { id: string; owner: string; blob: Blob; name: string };
 const urls = new Map<string, string>();
 export async function hydrateBlobs() { for (const row of await all<LocalBlob>('blobs')) if (!urls.has(row.id)) urls.set(row.id, URL.createObjectURL(row.blob)); }
@@ -22,10 +23,11 @@ export async function saveBlob(id: string, owner: string, blob: Blob, name: stri
 }
 export function resolveLocalMedia(value: string) {
   if (value.startsWith('/api/media-assets/')) return urls.get(value.split('/')[3]) || '';
-  if (value.startsWith('/api/stickers/media/')) return '/demo/stickers/' + value.split('/').slice(-2).join('-') + '.svg';
-  if (value.startsWith('/uploads/avatars/')) return '/demo/avatars/' + value.split('/').pop();
+  if (value.startsWith('/api/stickers/media/')) return publicPath('/demo/stickers/' + value.split('/').slice(-2).join('-') + '.svg');
+  if (value.startsWith('/uploads/avatars/')) return publicPath('/demo/avatars/' + value.split('/').pop());
   if (value.startsWith('//') || value.includes('\\')) return '';
-  if (/^(?:blob:|data:)/.test(value) || value.startsWith('/')) return value;
+  if (/^(?:blob:|data:)/.test(value)) return value;
+  if (value.startsWith('/')) return publicPath(value);
   if (typeof location !== 'undefined') { const url = new URL(value, location.href); if (url.origin === location.origin) return url.href; }
   return '';
 }

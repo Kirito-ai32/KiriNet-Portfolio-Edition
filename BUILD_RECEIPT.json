@@ -1,10 +1,16 @@
 {
   "format": 1,
   "edition": "portfolio",
-  "cache": "kirinet-portfolio-6a0153388c434623",
+  "base_path": "/",
+  "cache": "kirinet-portfolio:/:223a1c0625d3bf5d",
   "precached_files": 62,
   "no_backend": true,
   "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
     {
       "path": "assets/assets/images/night-city-v2.9aadc16cd12e0aba291cb80bab1e1d4d.png",
       "bytes": 2124538,
@@ -298,7 +304,7 @@
     {
       "path": "index.html",
       "bytes": 1407,
-      "sha256": "e54bc20e3bd796005008d99ba45b0d434556d8b065d956dca1041c5a4db1c3c6"
+      "sha256": "eba346a20dbd50698f705a59d518a50f5c94bdb579570bc3174bdf2e6bfe4a79"
     },
     {
       "path": "metadata.json",
@@ -307,18 +313,18 @@
     },
     {
       "path": "service-worker.js",
-      "bytes": 7150,
-      "sha256": "2c4456a0480935da6ce4e9d89e6a584f5578bc634f09818471f0d3eb374f57d6"
+      "bytes": 7337,
+      "sha256": "12cf804ec5318533d3e4477c7fd9496533661912461183430458880395fa9ea7"
     },
     {
-      "path": "_expo/static/js/web/entry-9f63a09626c4d0a339fce517bcfc4ca3.js",
-      "bytes": 4042842,
-      "sha256": "e1cb1795db03e0b729d7e9dc1351d15a2063f7314d64692784e23abf97c17828"
+      "path": "_expo/static/js/web/entry-4de93abd9e019bfc9294771648edcacd.js",
+      "bytes": 4043773,
+      "sha256": "56243444a4d3692fc71f88a58c9703a9562f6c1f344e9eb36332677be55df664"
     },
     {
-      "path": "_expo/static/js/web/index-ed3d6b82212458ab92d3a123db432556.js",
+      "path": "_expo/static/js/web/index-be59475a0d7558535f42bd1b16ab3e98.js",
       "bytes": 45266,
-      "sha256": "65762e94f9e72ffe682a142e5d0e0f361e2cfc02e04e1c76aab187676324bcb6"
+      "sha256": "0a32aa113992abbac6bdf89adaedc58c34e853aa22d21e891c84a34f3b9a74ce"
     }
   ]
 }

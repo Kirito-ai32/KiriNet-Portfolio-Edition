@@ -1,6 +1,6 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const root = path.resolve(__dirname, '..'), site = path.join(root, 'site');
-const receipt = JSON.parse(fs.readFileSync(path.join(root, 'BUILD_RECEIPT.json'), 'utf8'));
+const pages = process.argv.includes('--pages'), root = path.resolve(__dirname, '..'), site = path.join(root, pages ? 'pages-site' : 'site');
+const receipt = JSON.parse(fs.readFileSync(path.join(root, pages ? 'PAGES_BUILD_RECEIPT.json' : 'BUILD_RECEIPT.json'), 'utf8'));
 const findings = [];
 for (const row of receipt.files) {
   const file = path.resolve(site, row.path);

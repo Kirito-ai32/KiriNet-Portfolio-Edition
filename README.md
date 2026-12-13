@@ -4,6 +4,12 @@ An offline-first, interactive frontend portfolio built from the original KiriNet
 
 **No backend. No real accounts. No production credentials.** All people, conversations, reports and publications are fictional. Every change stays in this browser's IndexedDB.
 
+## Live Demo
+
+[Open KiriNet Portfolio Edition](https://kirito-ai32.github.io/KiriNet-Portfolio-Edition/)
+
+GitHub Pages is published automatically from `codex/portfolio-edition` by `.github/workflows/pages.yml`, after root and repository-prefix regression checks. A post-deployment browser job verifies the actual public URL. No original KiriNet infrastructure is involved.
+
 ![Original KiriNet chat UI on desktop](qa/screenshots/desktop-offline-restart.png)
 
 ## Run The Ready Build
@@ -20,7 +26,7 @@ Choose Mira (fictional Owner), Ren (ordinary account), or Lumen (fictional Admin
 
 After **Ready offline** appears, the application and bundled media are cached. You can reload it with the network disabled. Local messages and attachments survive closing and reopening the browser. Keep the same origin/port to keep the same local database.
 
-Do not open `index.html` through `file://`. Use the local server, or host `site/` at the root of an HTTPS origin with SPA fallback to `index.html`. This build is **not configured for a GitHub Pages repository subpath**. Creating the repository does not deploy a public website.
+Do not open `index.html` through `file://`. The committed `site/` is the local/root-origin build. The separate `npm run build:pages` command exports `pages-site/` for `/KiriNet-Portfolio-Edition/`, including prefixed resources, scoped Service Worker/cache and a custom `404.html` route handoff. Local data is origin-scoped: the hosted demo does not import or overwrite localhost data.
 
 ## Explore
 
@@ -62,6 +68,8 @@ npm run test:browser
 ```
 
 The browser suite starts the local static server automatically. On Windows it uses installed Google Chrome. On Linux install its test browser first: `npx playwright install --with-deps chromium`. Downloads are development-only. `npm run build` exports Expo web and generates the precache, ready `site/`, and `BUILD_RECEIPT.json` (sizes and SHA-256).
+
+Pages build and verification details are recorded in [PAGES_DEPLOYMENT.md](PAGES_DEPLOYMENT.md). The Pages export is generated in CI rather than committed over the local build. A first cold deep link uses GitHub's custom 404 response to reach the entry document and restore the clean route/query/fragment before Expo starts; subsequent controlled/offline navigations use the cached entry document directly.
 
 ## Architecture
 

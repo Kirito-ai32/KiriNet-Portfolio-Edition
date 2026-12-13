@@ -1,0 +1,14 @@
+{
+  "phase": "local-preflight",
+  "unit": 19,
+  "core": 61,
+  "static_http": 2,
+  "root_browser": 15,
+  "prefix_browser": 15,
+  "pages_acceptance": 4,
+  "typescript": "pass",
+  "eslint_errors": 0,
+  "eslint_warnings": 4,
+  "live_deployment_verified": false,
+  "original_project_modified": false
+}

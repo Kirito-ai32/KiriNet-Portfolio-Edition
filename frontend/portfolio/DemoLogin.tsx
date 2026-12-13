@@ -8,6 +8,7 @@ import { colors } from '../constants/theme';
 import { useLanguageStore, useTranslation } from '../localization';
 import { useUserStore } from '../stores/userStore';
 import { worldSnapshot, ids } from './provider';
+import { resolveLocalMedia } from './media';
 export default function DemoLogin() {
   const { locale } = useTranslation(), ru = locale === 'ru', router = useRouter();
   const [users, setUsers] = useState<any[]>([]), [busy, setBusy] = useState(false), [error, setError] = useState('');
@@ -23,7 +24,7 @@ export default function DemoLogin() {
     <Text style={s.title}>{ru ? 'Ближе, чем кажется.' : 'Closer than it seems.'}</Text>
     <Text style={s.copy}>{ru ? 'Исследуйте оригинальный интерфейс. Без сервера, пароля и настоящих аккаунтов.' : 'Explore the original interface. No server, password or real accounts.'}</Text>
     <View style={{ gap: 12, marginTop: 25 }}>{users.map(user => <TouchableOpacity key={user.id} accessibilityRole="button" accessibilityLabel={`${ru ? 'Войти как' : 'Explore as'} ${user.nickname}`} disabled={busy} onPress={() => { void enter(user); }}>
-      <GlassSurface style={s.card}><Image source={{ uri: user.avatar }} style={s.avatar} /><View style={{ flex: 1 }}><Text style={s.name}>{user.nickname}</Text><Text style={s.detail}>{user.role === 'user' ? ru ? 'Чаты и медиа' : 'Chats and media' : `${user.role === 'owner' ? 'Owner' : 'Admin'} · Control Center`}</Text></View><Ionicons name="arrow-forward" color={colors.secondary} size={23} /></GlassSurface>
+      <GlassSurface style={s.card}><Image source={{ uri: resolveLocalMedia(user.avatar) }} style={s.avatar} /><View style={{ flex: 1 }}><Text style={s.name}>{user.nickname}</Text><Text style={s.detail}>{user.role === 'user' ? ru ? 'Чаты и медиа' : 'Chats and media' : `${user.role === 'owner' ? 'Owner' : 'Admin'} · Control Center`}</Text></View><Ionicons name="arrow-forward" color={colors.secondary} size={23} /></GlassSurface>
     </TouchableOpacity>)}</View>
     {busy && <ActivityIndicator color={colors.primary} />}{error && <Text accessibilityRole="alert" style={s.copy}>{error}</Text>}
     <View style={s.offline}><Ionicons name="shield-checkmark-outline" color={colors.secondary} size={18} /><Text style={s.detail}>{ru ? 'Вымышленные данные. Изменения остаются в этом браузере.' : 'Fictional data. Your changes stay in this browser.'}</Text></View>

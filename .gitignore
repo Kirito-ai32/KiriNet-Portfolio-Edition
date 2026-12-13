@@ -16,7 +16,10 @@ node_modules/
 credentials.json
 google-services.json
 frontend/dist/
+pages-site/
+PAGES_BUILD_RECEIPT.json
 frontend/test-results/
+frontend/test-results-pages/
 frontend/playwright-report/
 frontend/.ui-v2-*
 frontend/.local-android/
@@ -35,6 +38,7 @@ frontend/scripts/*
 !frontend/scripts/test-localization-support.js
 legacy-source/
 qa/.profiles/
+qa/.pages-profiles/
 qa/.profile*/
 qa/*.zip
 qa/downloads/

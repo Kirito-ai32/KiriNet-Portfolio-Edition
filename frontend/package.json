@@ -11,7 +11,9 @@
     "lint": "eslint app components constants hooks localization portfolio services stores",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:browser": "playwright test",
-    "test:core": "node --test scripts/test-island-stage1.js scripts/test-island-stage2.js scripts/test-island-stage3.js scripts/test-gestures-stage1.js scripts/test-message-interactions.js"
+    "test:core": "node --test scripts/test-island-stage1.js scripts/test-island-stage2.js scripts/test-island-stage3.js scripts/test-gestures-stage1.js scripts/test-message-interactions.js",
+    "build:pages": "node ../tools/build-pages.cjs",
+    "test:pages": "playwright test --config playwright.pages.config.ts"
   },
   "dependencies": {
     "@expo/ngrok": "^4.1.3",

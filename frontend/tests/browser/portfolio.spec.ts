@@ -1,12 +1,13 @@
 import { test, expect, Page, chromium } from '@playwright/test';
 import path from 'node:path';
 import fs from 'node:fs';
+import { testSite, testOrigin, testBase, testUrl } from '../support/urls';
 const chat = '/chat/20000000-0000-4000-8000-000000000001';
 const screenshot = (name: string) => path.resolve(__dirname, '../../../qa/screenshots', name);
 const composer = (page: Page) => page.getByRole('textbox', { name: 'Сообщение', exact: true });
 const unexpectedRequests = new WeakMap<Page, string[]>();
 async function login(page: Page, user = 'Mira') {
-  await page.goto('/'); await page.getByRole('button', { name: `Войти как ${user}` }).click(); await page.waitForURL('**/chats');
+  await page.goto('./'); await page.getByRole('button', { name: `Войти как ${user}` }).click(); await page.waitForURL('**/chats');
   await expect(page.getByTestId('offline-ready')).toBeVisible();
 }
 async function openChat(page: Page) { await page.getByText('Ren', { exact: true }).filter({ visible: true }).first().click(); await expect(composer(page)).toBeVisible(); }
@@ -24,9 +25,9 @@ async function menu(page: Page, text: string) {
 }
 test.beforeEach(async ({ context, page }) => {
   const unexpected: string[] = []; unexpectedRequests.set(page, unexpected);
-  page.on('request', request => { const url = new URL(request.url()); if (/^https?:$/.test(url.protocol) && (url.origin !== 'http://127.0.0.1:4173' || url.pathname.startsWith('/api/'))) unexpected.push(url.origin + url.pathname); });
+  page.on('request', request => { const url = new URL(request.url()); if (/^https?:$/.test(url.protocol) && (url.origin !== testOrigin || !url.pathname.startsWith(testBase) || url.pathname.startsWith(testBase + 'api/'))) unexpected.push(url.origin + url.pathname); });
   page.on('websocket', socket => unexpected.push(socket.url()));
-  await context.route('**/*', route => new URL(route.request().url()).origin === 'http://127.0.0.1:4173' ? route.continue() : route.abort());
+  await context.route('**/*', route => new URL(route.request().url()).origin === testOrigin ? route.continue() : route.abort());
 });
 test.afterEach(async ({ page }) => { expect(unexpectedRequests.get(page)).toEqual([]); });
 test('real chat: send, edit, reply, reaction, pin, delete and persisted tombstone', async ({ page }) => {
@@ -53,10 +54,10 @@ test('desktop, mobile, languages and account isolation use the same original scr
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   await page.setViewportSize({ width: 390, height: 844 }); await openChat(page); await page.screenshot({ path: screenshot('mobile-chat.png') });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-  await page.goto('/settings'); await page.getByText('Сменить демо-аккаунт', { exact: true }).click();
+  await page.goto('settings'); await page.getByText('Сменить демо-аккаунт', { exact: true }).click();
   await page.getByRole('button', { name: 'Войти как Ren' }).click(); await page.waitForURL('**/chats');
   await expect(page.getByText('Sora', { exact: true })).toHaveCount(0);
-  await page.goto('/settings'); await expect(page.getByRole('button', { name: /Control Center/ })).toHaveCount(0);
+  await page.goto('settings'); await expect(page.getByRole('button', { name: /Control Center/ })).toHaveCount(0);
   await page.getByText('Язык', { exact: true }).click(); await page.getByRole('radio', { name: /Английский/ }).click();
   await page.reload(); await expect(page.getByText('Language', { exact: true }).first()).toBeVisible();
 });
@@ -94,15 +95,15 @@ test('Kiri Island local swipe, expanded player and queue operate in the browser'
 
 test('offline precache supplies valid byte ranges for local media', async ({ page, context }) => {
   await login(page); await context.setOffline(true);
-  const result = await page.evaluate(async () => {
-    const range = await fetch('/demo/motion-sketch.mp4', { headers: { Range: 'bytes=0-15' } });
-    const invalid = await fetch('/demo/motion-sketch.mp4', { headers: { Range: 'bytes=999999999-' } });
+  const result = await page.evaluate(async (base) => {
+    const range = await fetch(base + 'demo/motion-sketch.mp4', { headers: { Range: 'bytes=0-15' } });
+    const invalid = await fetch(base + 'demo/motion-sketch.mp4', { headers: { Range: 'bytes=999999999-' } });
     return { status: range.status, bytes: (await range.arrayBuffer()).byteLength, contentRange: range.headers.get('Content-Range'), invalid: invalid.status };
-  });
+  }, testBase);
   expect(result).toEqual({ status: 206, bytes: 16, contentRange: 'bytes 0-15/80555', invalid: 416 });
 });
 test('Control Center local confirmation opens real existing modules and audit', async ({ page }) => {
-  await login(page); await page.goto('/settings'); await page.getByRole('button', { name: /Control Center/ }).click();
+  await login(page); await page.goto('settings'); await page.getByRole('button', { name: /Control Center/ }).click();
   await page.getByRole('button', { name: 'Открыть демо-панель' }).click();
   await expect(page.getByText('Локальный workspace', { exact: true })).toBeVisible();
   await expect.poll(() => page.getByText('Локальный workspace', { exact: true }).evaluate(el => { let opacity = 1; for (let p: Element | null = el; p; p = p.parentElement) opacity *= Number(getComputedStyle(p).opacity); return opacity; })).toBe(1);
@@ -123,7 +124,7 @@ test('Control Center local confirmation opens real existing modules and audit', 
 });
 
 test('Control Center users, real case workflow and own security use local provider contracts', async ({ page }) => {
-  await login(page); await page.goto('/control-center'); await page.getByRole('button', { name: 'Открыть демо-панель' }).click();
+  await login(page); await page.goto('control-center'); await page.getByRole('button', { name: 'Открыть демо-панель' }).click();
   await page.getByRole('button', { name: 'Пользователи', exact: true }).click();
   await page.getByRole('textbox', { name: 'Поиск аккаунтов', exact: true }).fill('Sora');
   await page.getByRole('button', { name: 'Поиск аккаунтов', exact: true }).click();
@@ -166,7 +167,7 @@ test('folder edits and sticker favorites persist through reload', async ({ page 
   await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Offline Lab', exact: true })).toBeVisible();
   await page.reload(); await expect(page.getByRole('button', { name: 'Offline Lab', exact: true })).toBeVisible();
-  await page.goto('/chats'); await openChat(page); await page.getByRole('button', { name: 'Стикеры', exact: true }).click();
+  await page.goto('chats'); await openChat(page); await page.getByRole('button', { name: 'Стикеры', exact: true }).click();
   await page.getByRole('button', { name: 'Kiri Pulse', exact: true }).click(); await page.getByRole('button', { name: 'spark', exact: true }).click();
   await page.getByRole('button', { name: /В избранное/ }).click();
   await page.getByRole('button', { name: 'Отправить стикер', exact: true }).click();
@@ -183,9 +184,12 @@ test('image uploads use IndexedDB Blobs and a local video actually plays', async
   await page.getByLabel('Вложения', { exact: true }).click(); await page.getByText('Фото', { exact: true }).click();
   const chooser = page.waitForEvent('filechooser'); await page.getByText('Выбрать вложение', { exact: true }).click();
   await (await chooser).setFiles(path.resolve(__dirname, '../../assets/images/kirinet-icon.png'));
+  await page.getByRole('textbox', { name: 'Подпись', exact: true }).fill('Portfolio IndexedDB attachment');
   await page.getByLabel('Отправить', { exact: true }).click();
-  await expect(page.locator('img[src^="blob:"]').filter({ visible: true }).first()).toBeVisible();
-  await page.reload(); await expect(page.locator('img[src^="blob:"]').filter({ visible: true }).first()).toBeVisible();
+  const row = () => page.locator('[data-testid^="message-"]').filter({ has: page.getByText('Portfolio IndexedDB attachment', { exact: true }) }).filter({ visible: true }).last();
+  await expect(row().getByRole('button', { name: 'доставлено', exact: true })).toBeVisible();
+  await expect(row().locator('img[src^="blob:"]')).toBeVisible();
+  await page.reload(); await expect(row().locator('img[src^="blob:"]')).toBeVisible();
 });
 
 test('video, music and document attachments commit and a real browser download contains the original bytes', async ({ page }) => {
@@ -216,11 +220,11 @@ test('forward UI, global chat search and read-only Updates use the existing scre
   await page.getByLabel('Переслать: Общий чат', { exact: true }).click(); await page.waitForURL('**/chat/global*');
   await expect(page.getByText('Forwarded from the original message menu', { exact: true }).filter({ visible: true }).last()).toBeVisible();
   await send(page, 'A local global conversation message');
-  await page.goto('/chat-search/global'); await page.getByRole('textbox', { name: 'Поиск в чате', exact: true }).fill('local global conversation');
+  await page.goto('chat-search/global'); await page.getByRole('textbox', { name: 'Поиск в чате', exact: true }).fill('local global conversation');
   await expect(page.getByText('A local global conversation message', { exact: true }).filter({ visible: true }).last()).toBeVisible();
-  await page.goto('/settings'); await page.getByText('Сменить демо-аккаунт', { exact: true }).click();
+  await page.goto('settings'); await page.getByText('Сменить демо-аккаунт', { exact: true }).click();
   await page.getByRole('button', { name: 'Войти как Ren' }).click(); await page.waitForURL('**/chats');
-  await page.goto('/chat/kirinet-updates'); await expect(page.getByText(/Offline by design/).filter({ visible: true }).last()).toBeVisible();
+  await page.goto('chat/kirinet-updates'); await expect(page.getByText(/Offline by design/).filter({ visible: true }).last()).toBeVisible();
   await expect(composer(page)).toHaveCount(0);
   await page.screenshot({ path: screenshot('desktop-updates-reader.png') });
 });
@@ -247,16 +251,16 @@ test('existing swipe gestures pin/archive chats and reply without replacing orig
 });
 
 test('profile autosave and reset operate on persistent fictional data', async ({ page }) => {
-  await login(page); await page.goto('/settings/account');
+  await login(page); await page.goto('settings/account');
   await page.getByRole('textbox', { name: 'Статус', exact: true }).fill('A local portfolio profile');
   await page.getByRole('textbox', { name: 'Статус', exact: true }).blur();
   await expect(page.getByText('Сохранено', { exact: true })).toBeVisible();
   await page.reload(); await expect(page.getByRole('textbox', { name: 'Статус', exact: true })).toHaveValue('A local portfolio profile');
-  await page.goto('/settings'); await page.getByText('Сбросить демонстрационные данные', { exact: true }).click();
+  await page.goto('settings'); await page.getByText('Сбросить демонстрационные данные', { exact: true }).click();
   await page.getByRole('button', { name: 'Сбросить', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Войти как Mira' })).toBeVisible();
   await page.getByRole('button', { name: 'Войти как Mira' }).click(); await page.waitForURL('**/chats');
-  await page.goto('/settings/account'); await expect(page.getByRole('textbox', { name: 'Статус', exact: true })).not.toHaveValue('A local portfolio profile');
+  await page.goto('settings/account'); await expect(page.getByRole('textbox', { name: 'Статус', exact: true })).not.toHaveValue('A local portfolio profile');
 });
 
 test('a closed browser profile reopens the demo fully offline with its saved messages', async () => {
@@ -265,11 +269,11 @@ test('a closed browser profile reopens the demo fully offline with its saved mes
   const options = { headless: true, channel: process.platform === 'win32' ? 'chrome' : undefined, locale: 'ru-RU', viewport: { width: 1365, height: 900 } };
   let context = await chromium.launchPersistentContext(profile, options);
   try {
-    let page = await context.newPage(); await page.goto('http://127.0.0.1:4173');
+    let page = await context.newPage(); await page.goto(testSite);
     await page.getByRole('button', { name: 'Войти как Mira' }).click(); await expect(page.getByTestId('offline-ready')).toBeVisible();
     await openChat(page); await send(page, 'Survives a browser restart');
     await context.close(); context = await chromium.launchPersistentContext(profile, options); await context.setOffline(true);
-    page = await context.newPage(); await page.goto('http://127.0.0.1:4173' + chat);
+    page = await context.newPage(); await page.goto(testUrl(chat));
     await expect(composer(page)).toBeVisible(); await expect(page.getByText('Survives a browser restart', { exact: true }).filter({ visible: true }).last()).toBeVisible();
     await send(page, 'Created after offline browser restart'); await page.reload();
     await expect(page.getByText('Created after offline browser restart', { exact: true }).filter({ visible: true }).last()).toBeVisible();

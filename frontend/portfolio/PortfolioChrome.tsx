@@ -6,13 +6,15 @@ import { colors } from '../constants/theme';
 import { useTranslation } from '../localization';
 import { Backdrop } from '../components/ui/Backdrop';
 import { GlassSurface } from '../components/ui/primitives';
+import { applicationScope, publicPath } from './deployment';
 export function PortfolioStatus() {
-  const { locale } = useTranslation(), [ready, setReady] = useState(false);
+  const { locale } = useTranslation(), [ready, setReady] = useState(() => typeof navigator !== 'undefined' && typeof location !== 'undefined' && navigator.serviceWorker?.controller?.scriptURL === new URL(publicPath('/service-worker.js'), location.origin).href);
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return;
-    const controlled = () => setReady(Boolean(navigator.serviceWorker.controller));
+    const script = new URL(publicPath('/service-worker.js'), location.origin).href;
+    const controlled = () => setReady(navigator.serviceWorker.controller?.scriptURL === script);
     navigator.serviceWorker.addEventListener('controllerchange', controlled);
-    void navigator.serviceWorker.register('/service-worker.js').then(() => navigator.serviceWorker.ready).then(controlled).catch(() => {});
+    void navigator.serviceWorker.register(script, { scope: applicationScope }).then(() => navigator.serviceWorker.ready).then(controlled).catch(() => {});
     return () => navigator.serviceWorker.removeEventListener('controllerchange', controlled);
   }, []);
   return <View style={s.status}><Text style={s.label}>KiriNet / Portfolio Edition</Text><Text testID={ready ? 'offline-ready' : 'offline-preparing'} style={s.detail}>{ready ? locale === 'ru' ? 'Готово к офлайн-работе' : 'Ready offline' : locale === 'ru' ? 'Локальные демо-данные' : 'Local demo data'}</Text></View>;
