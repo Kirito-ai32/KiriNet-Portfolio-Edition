@@ -8,7 +8,7 @@ An offline-first, interactive frontend portfolio built from the original KiriNet
 
 [Open KiriNet Portfolio Edition](https://kirito-ai32.github.io/KiriNet-Portfolio-Edition/)
 
-GitHub Pages is published automatically from `codex/portfolio-edition` by `.github/workflows/pages.yml`, after root and repository-prefix regression checks. A post-deployment browser job verifies the actual public URL. No original KiriNet infrastructure is involved.
+GitHub Pages is published automatically by `.github/workflows/pages.yml`, after root and repository-prefix regression checks. A post-deployment browser job verifies the actual public URL. No original KiriNet infrastructure is involved.
 
 ![Original KiriNet chat UI on desktop](qa/screenshots/desktop-offline-restart.png)
 
@@ -69,7 +69,7 @@ npm run test:browser
 
 The browser suite starts the local static server automatically. On Windows it uses installed Google Chrome. On Linux install its test browser first: `npx playwright install --with-deps chromium`. Downloads are development-only. `npm run build` exports Expo web and generates the precache, ready `site/`, and `BUILD_RECEIPT.json` (sizes and SHA-256).
 
-Pages build and verification details are recorded in [PAGES_DEPLOYMENT.md](PAGES_DEPLOYMENT.md). The Pages export is generated in CI rather than committed over the local build. A first cold deep link uses GitHub's custom 404 response to reach the entry document and restore the clean route/query/fragment before Expo starts; subsequent controlled/offline navigations use the cached entry document directly.
+The Pages export is generated in CI rather than committed over the local build. A first cold deep link uses GitHub's custom 404 response to reach the entry document and restore the clean route/query/fragment before Expo starts; subsequent controlled/offline navigations use the cached entry document directly.
 
 ## Architecture
 
@@ -89,10 +89,14 @@ Pages build and verification details are recorded in [PAGES_DEPLOYMENT.md](PAGES
 - Recording needs browser microphone permission and HTTPS or localhost. Autoplay requires a user gesture; formats/codecs depend on the browser. Recordings use its available codec, not guaranteed M4A.
 - IndexedDB/cache persistence is subject to browser quota, private-mode policies and eviction. Attachments have a 50 MB upper bound (images 10 MB in the original composer). Files are local, not backed up or synchronized to another device.
 - Offline use requires one successful complete asset load. A fresh browser/device cannot load an unhosted app from nothing. The supplied static build can be transferred and served without internet.
-- Browser screenshots/mobile viewport checks are not physical Android or iPhone QA. See [verification report](PORTFOLIO_IMPLEMENTATION.md) for exact evidence and remaining gaps.
+- Browser screenshots/mobile viewport checks are not physical Android or iPhone QA. Safari and Firefox have not been verified.
+
+## Testing
+
+The [public deployment verification](https://github.com/Kirito-ai32/KiriNet-Portfolio-Edition/actions/runs/49128530901) passed 20 unit, 61 core, 2 HTTP, 15 root browser, 15 prefixed browser and 4 public acceptance tests. TypeScript passed; ESLint reported zero errors and four existing warnings.
 
 ## Provenance
 
-Based on the owner-approved archive branch `codex/archive-20261212`, commit `dafb798a285ccebd6ad1699536a18868fc270e37`. The Archive and original messenger are not modified. Only frontend source, approved design references and synthetic demo assets belong in this public repository; no backend, private registry, user database, real media, signing key or old Git history is included.
+This edition is based on the original KiriNet frontend and uses fictional demo data.
 
 KiriNet's design/source remains the project owner's work. Public visibility is not a new license grant. Dependency notices are listed in `THIRD_PARTY_NOTICES.md`.
