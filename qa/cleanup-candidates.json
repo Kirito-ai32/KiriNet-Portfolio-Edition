@@ -1,0 +1,32 @@
+[
+  {
+    "path": "qa/.profiles",
+    "bytes": 263004270.0,
+    "files": 1728
+  },
+  {
+    "path": "frontend/.portfolio-npm-cache",
+    "bytes": 245383358.0,
+    "files": 1700
+  },
+  {
+    "path": "frontend/.metro-cache",
+    "bytes": 18208335.0,
+    "files": 1813
+  },
+  {
+    "path": "frontend/.expo",
+    "bytes": 15647.0,
+    "files": 2
+  },
+  {
+    "path": "frontend/dist",
+    "bytes": 11655284.0,
+    "files": 63
+  },
+  {
+    "path": "frontend/test-results",
+    "bytes": 45.0,
+    "files": 1
+  }
+]

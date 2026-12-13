@@ -4,9 +4,41 @@ Prepared 2026-12-13. This report concerns only the separate Portfolio Edition, n
 
 ## Release Gate
 
-Publication requires passing the final local receipts, build-hash verification and staged-content gate. Cloud verification is recorded separately; a prepared workflow is not evidence of a successful cloud run.
+**PUBLISHED / LOCALLY AND CLOUD VERIFIED.** Final local receipts, build-hash verification and the staged-content gate passed. Cloud verification below is an actually completed run, not merely a prepared workflow.
 
 Repository: <https://github.com/Kirito-ai32/KiriNet-Portfolio-Edition> (public, as explicitly requested).
+
+Published implementation commit: `74e969140de4a125135c2dad3478b56c2aaef648`, branch `codex/portfolio-edition`. The published build receipt was read back from GitHub and matches the local cache identity. No live website hosting is implied by source publication.
+
+### Final Local Results
+
+| Check | Actual result |
+| --- | --- |
+| Local provider / administrative contracts | 15 passed, 0 failed |
+| Original Island / gesture / message core | 61 passed, 0 failed |
+| Real static HTTP behavior | 2 passed, 0 failed |
+| Real browser functional / responsive / offline suite | 15 passed, 0 failed |
+| TypeScript noEmit | PASS, including after deleting generated Expo metadata |
+| ESLint | 0 errors, 4 inherited set-state-in-effect warnings |
+| RU/EN catalog | 1239 keys each, no missing keys |
+| Ready static artifact | 63 files, 11,655,284 bytes, all SHA-256 verified |
+| Staged public-content scan | 0 findings, 0 gitlinks |
+
+These are web/local results, not physical Android verification. Exact receipts and test timings are retained in `qa/`.
+
+### Clean Cloud Checkout
+
+[GitHub Actions run 49123934308](https://github.com/Kirito-ai32/KiriNet-Portfolio-Edition/actions/runs/49123934308) completed with **success** for implementation commit `74e969140de4a125135c2dad3478b56c2aaef648`.
+
+The Ubuntu runner successfully performed fresh checkout, `npm ci --ignore-scripts`, TypeScript, ESLint, 15 provider tests, 61 original core tests, web export, 2 static HTTP tests and **15 real Chromium browser tests (1.5 minutes)**. No original/private checkout, generated local Expo metadata or production environment was required. CI artifacts were uploaded successfully.
+
+The Linux rebuild generated cache `kirinet-portfolio-72fa2641f9ef6dfb`; the published, hash-verified Windows artifact uses `kirinet-portfolio-6a0153388c434623`. Functional reproducibility is verified on both environments; cross-platform bit-for-bit build identity is not claimed. The final documentation/cleanup commit does not change runtime source or the ready build.
+
+### Workspace Hygiene
+
+Removed only owned disposable Chrome profiles, the task's npm/Metro caches, generated Expo metadata, duplicate Expo export and temporary test-result directory. Source, installed working dependencies, ready `site/`, screenshots, receipts and the original project/archive were preserved.
+
+Logical bytes removed: **538,266,939**. Observed drive free-space increase during cleanup: **551,178,240 bytes**; this system-wide measurement can also include concurrent filesystem activity. Exact relative paths and checks are recorded in `qa/cleanup.json`. No full backup or user-data deletion was performed.
 
 ## Source And Design
 
@@ -100,7 +132,7 @@ Demo roles/session checks protect normal UI flow only. A browser operator can in
 
 Browser media codecs, permissions, autoplay policies, storage quota and eviction still apply. Confirmed sends/uploads are persisted; closing the page during selection/processing before durable upload may require selecting that file again. Local files are not cloud-backed up. Reset affects all fictional identities in that origin; close other demo tabs with in-flight operations before resetting.
 
-Checked local browser: installed Windows Chrome, with desktop and 390x844 mobile viewport tests. No physical Android/iPhone, Safari/Firefox or real mobile hardware microphone/haptics QA is claimed. Core tests cover Island drag/snapping/cancellation/position contracts; browser tests specifically verify playback, local swipe, expansion and queue, not exhaustive touch-device gesture interoperability.
+Checked browsers: installed Windows Chrome locally and bundled Chromium on the GitHub Actions Ubuntu runner, with desktop and 390x844 mobile viewport tests. No physical Android/iPhone, Safari/Firefox or real mobile hardware microphone/haptics QA is claimed. Core tests cover Island drag/snapping/cancellation/position contracts; browser tests specifically verify playback, local swipe, expansion and queue, not exhaustive touch-device gesture interoperability.
 
 The ready build is root-origin SPA output, not a configured GitHub Pages subpath deployment. No public website hosting was silently enabled.
 

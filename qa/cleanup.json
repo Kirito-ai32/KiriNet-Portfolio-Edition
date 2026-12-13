@@ -1,0 +1,40 @@
+{
+  "owned_generated_only": true,
+  "removed": [
+    {
+      "path": "qa/.profiles",
+      "logical_bytes_removed": 263004270.0,
+      "absent": true
+    },
+    {
+      "path": "frontend/.portfolio-npm-cache",
+      "logical_bytes_removed": 245383358.0,
+      "absent": true
+    },
+    {
+      "path": "frontend/.metro-cache",
+      "logical_bytes_removed": 18208335.0,
+      "absent": true
+    },
+    {
+      "path": "frontend/.expo",
+      "logical_bytes_removed": 15647.0,
+      "absent": true
+    },
+    {
+      "path": "frontend/dist",
+      "logical_bytes_removed": 11655284.0,
+      "absent": true
+    },
+    {
+      "path": "frontend/test-results",
+      "logical_bytes_removed": 45.0,
+      "absent": true
+    }
+  ],
+  "logical_bytes_removed": 538266939.0,
+  "observed_free_space_delta": 551178240,
+  "dependencies_preserved": true,
+  "ready_build_preserved": true,
+  "original_project_changed": false
+}
