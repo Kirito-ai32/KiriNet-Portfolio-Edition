@@ -1,0 +1,2 @@
+import type { ExpoConfig } from 'expo/config';
+export default { name: 'KiriNet Portfolio', slug: 'kirinet-portfolio-edition', version: '1.0.0', platforms: ['web'], userInterfaceStyle: 'dark', web: { bundler: 'metro', output: 'single', favicon: './assets/images/kirinet-icon.png' }, plugins: ['expo-router', 'expo-font', 'expo-asset'], experiments: { typedRoutes: true }, extra: { router: { origin: false } } } satisfies ExpoConfig;

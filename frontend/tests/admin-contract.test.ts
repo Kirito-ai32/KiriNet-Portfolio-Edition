@@ -1,0 +1,26 @@
+import 'fake-indexeddb/auto';
+import { test, after } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import vm from 'node:vm';
+import ts from 'typescript';
+import assert from 'node:assert/strict';
+import { localFetch, resetDemo, ids } from '../portfolio/provider';
+import { demoSession } from '../portfolio/session';
+import { localEvents } from '../portfolio/events';
+test('actual administrative parsers accept local grant, capabilities and status', async () => {
+  const file = new URL('../services/controlCenter.ts', import.meta.url), require = createRequire(file), module = { exports: {} as any };
+  const source = ts.transpileModule(readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+  vm.runInNewContext(source, { module, exports: module.exports, require: (name: string) => name === './api' ? {} : require(name), console, URLSearchParams });
+  const api = module.exports;
+  await resetDemo(); demoSession.bind({ userId: ids.mira, revision: 1 });
+  const headers: Record<string,string> = { Authorization: 'Bearer ' + demoSession.token(ids.mira) };
+  const get = async (path: string, method = 'GET', body?: any) => (await localFetch('/api/control-center' + path, { method, headers, body: body ? JSON.stringify(body) : undefined })).json();
+  api.parseAdminCapabilities(await get('/capabilities'));
+  const operation = crypto.randomUUID();
+  const grant = api.parseAdminGrant(await get('/sessions', 'POST', { operation_id: operation, password: 'portfolio-confirmation' }));
+  assert.equal(grant.session_id, operation, 'The original session controller binds issuance to its operation UUID');
+  headers['X-Kiri-Admin-Session'] = grant.session_token;
+  api.parseAdminCapabilities(await get('/capabilities')); api.parseAdminStatus(await get('/status'));
+});
+after(() => localEvents.stop());

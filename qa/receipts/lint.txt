@@ -1,0 +1,79 @@
+
+> kirinet-portfolio-edition@1.0.0 lint
+> eslint app components constants hooks localization portfolio services stores
+
+
+<portfolio-root>\frontend\app\(tabs)\chats.tsx
+  163:7  warning  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+<portfolio-root>\frontend\app\(tabs)\chats.tsx:163:7
+  161 |
+  162 |     if (searchText.length < 2) {
+> 163 |       setSearchResults([]);
+      |       ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  164 |       setHasSearched(false);
+  165 |       setSearchLoading(false);
+  166 |       return;  react-hooks/set-state-in-effect
+
+<portfolio-root>\frontend\app\(tabs)\search.tsx
+  39:7  warning  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+<portfolio-root>\frontend\app\(tabs)\search.tsx:39:7
+  37 |
+  38 |     if (searchText.length < 2) {
+> 39 |       setResults([]);
+     |       ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  40 |       setHasSearched(false);
+  41 |       setLoading(false);
+  42 |       return;  react-hooks/set-state-in-effect
+
+<portfolio-root>\frontend\app\chat\[id].tsx
+  921:5  warning  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+<portfolio-root>\frontend\app\chat\[id].tsx:921:5
+  919 |
+  920 |   useEffect(() => {
+> 921 |     setHeaderAvatarFailed(false);
+      |     ^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  922 |   }, [otherUserAvatar]);
+  923 |
+  924 |   const sendMessageWithClientId = async (message: ChatMessage) => {  react-hooks/set-state-in-effect
+
+<portfolio-root>\frontend\app\profile\[id].tsx
+  56:5  warning  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+<portfolio-root>\frontend\app\profile\[id].tsx:56:5
+  54 |
+  55 |   useEffect(() => {
+> 56 |     loadProfile();
+     |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  57 |   }, [loadProfile]);
+  58 |
+  59 |   const openChat = async () => {  react-hooks/set-state-in-effect
+
+✖ 4 problems (0 errors, 4 warnings)
+

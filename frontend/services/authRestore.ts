@@ -1,0 +1,1 @@
+export const prepareAuthStorage = async () => {};

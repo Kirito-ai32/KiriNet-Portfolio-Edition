@@ -1,0 +1,7 @@
+import React from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { colors, customizationAppearance as tokens } from '../../constants/theme';
+export function AppearanceOptions<T extends string | number>({ title, value, options, onChange, disabled }: { title: string; value: T; options: { value: T; label: string }[]; onChange: (value: T) => void; disabled?: boolean }) {
+  return <View style={styles.group}><Text style={styles.label}>{title}</Text><View accessibilityRole="radiogroup" accessibilityLabel={title} style={styles.options}>{options.map(option => <Pressable key={option.value} accessibilityRole="radio" accessibilityLabel={option.label} accessibilityState={{ checked: value === option.value, disabled }} aria-checked={value === option.value} disabled={disabled} onPress={() => onChange(option.value)} style={[styles.option, value === option.value && styles.selected]}><Text style={styles.copy}>{option.label}</Text></Pressable>)}</View></View>;
+}
+const styles = StyleSheet.create({ group: { gap: tokens.gap }, label: { color: colors.textSecondary, fontSize: 12 }, options: { flexDirection: 'row', flexWrap: 'wrap', gap: tokens.gap }, option: { minHeight: tokens.target, paddingHorizontal: 12, justifyContent: 'center', borderRadius: tokens.radius, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }, selected: { borderColor: colors.primary, backgroundColor: colors.outgoing }, copy: { color: colors.text, fontSize: 12 } });

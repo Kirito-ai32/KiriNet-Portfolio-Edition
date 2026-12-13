@@ -1,0 +1,59 @@
+{
+  "source_commit": "dafb798a285ccebd6ad1699536a18868fc270e37",
+  "selected_sources": [
+    {
+      "path": "frontend/services/audioSession.ts",
+      "archive_sha256": "805681b1f393d9fe6ac719d35c300cffad442c25405cf4b0cb85fd61b4ba8d15",
+      "portfolio_sha256": "805681b1f393d9fe6ac719d35c300cffad442c25405cf4b0cb85fd61b4ba8d15",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/services/mediaSession.ts",
+      "archive_sha256": "f39ef439461f46b0997378e5dcc96119ee4dcf896c7d4323f2d81fe054af41b0",
+      "portfolio_sha256": "f39ef439461f46b0997378e5dcc96119ee4dcf896c7d4323f2d81fe054af41b0",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/services/playbackSessionCore.ts",
+      "archive_sha256": "f106e08bf809fba796848f8d79f4b1c99895d0957e41263c2a891b07e429a123",
+      "portfolio_sha256": "f106e08bf809fba796848f8d79f4b1c99895d0957e41263c2a891b07e429a123",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/components/media/KiriIslandHost.tsx",
+      "archive_sha256": "2d2ab0ccfd4e5c5a82d8203db7a6d2544156efe394de2891c54301bc0a125b49",
+      "portfolio_sha256": "2d2ab0ccfd4e5c5a82d8203db7a6d2544156efe394de2891c54301bc0a125b49",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/hooks/useIslandSwipe.ts",
+      "archive_sha256": "83e88efd5e5f69eb294b3bf9d0ec47444129719c42b5423c78e03b1066e7b690",
+      "portfolio_sha256": "83e88efd5e5f69eb294b3bf9d0ec47444129719c42b5423c78e03b1066e7b690",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/hooks/useIslandDrag.ts",
+      "archive_sha256": "ba42419fc6c0a82101ca0419493375c026efb6f3fa4f4051b52db6ce97eb4d5a",
+      "portfolio_sha256": "ba42419fc6c0a82101ca0419493375c026efb6f3fa4f4051b52db6ce97eb4d5a",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/services/gesturePolicy.ts",
+      "archive_sha256": "7b969972ff1ed092d1ff9288c2e781c87c1d78110173e9963ca16a5b5ada5222",
+      "portfolio_sha256": "7b969972ff1ed092d1ff9288c2e781c87c1d78110173e9963ca16a5b5ada5222",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/services/horizontalGesture.ts",
+      "archive_sha256": "780d8700443b24fa2c5b97e8f220834f29fa5498098340778188c8d58d8ca035",
+      "portfolio_sha256": "780d8700443b24fa2c5b97e8f220834f29fa5498098340778188c8d58d8ca035",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/constants/theme.ts",
+      "archive_sha256": "2ddedc4d6badbb8cae2aa0477d155bccf9936f3ed75f194e720475726b4faffa",
+      "portfolio_sha256": "2ddedc4d6badbb8cae2aa0477d155bccf9936f3ed75f194e720475726b4faffa",
+      "unchanged": true
+    }
+  ]
+}

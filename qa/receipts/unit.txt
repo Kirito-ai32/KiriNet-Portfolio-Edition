@@ -1,0 +1,27 @@
+
+> kirinet-portfolio-edition@1.0.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ actual administrative parsers accept local grant, capabilities and status (363.4167ms)
+✔ seed is populated and fully synthetic; direct conversations and Updates are visible (64.866ms)
+✔ send, UUID replay, edit, reaction, reply, forward and tombstone survive authoritative reads (24.6737ms)
+✔ ordinary account cannot modify another user message or publish to Updates (4.7888ms)
+✔ account membership, stale sessions, foreign profiles and external endpoints fail closed (4.1127ms)
+✔ rollback leaves no partial world mutation (7.0745ms)
+✔ concurrent providers serialize writes without lost messages (20.0422ms)
+✔ folders and controls persist with CAS, private account preferences stay separate (8.9236ms)
+✔ reset removes messages, files and session preferences without external storage (7.5372ms)
+✔ demo Control Center uses local confirmation, reviews cases and records atomic audit (11.5146ms)
+✔ Updates Studio media edits, CAS and receipts retain the existing publication contract (14.2879ms)
+✔ local upload ownership and execution-time guards prevent cross-account overwrites (4.864ms)
+✔ conversation removal is atomic, idempotent and cannot resurrect old history (13.2263ms)
+✔ self-only conversation removal preserves the other account and never restores cleared history (9.5153ms)
+✔ UUID recovery respects tombstones while a committed forward remains recoverable after source deletion (8.4729ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1763.1655

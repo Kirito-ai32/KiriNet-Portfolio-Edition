@@ -1,0 +1,36 @@
+{
+  "edition": "portfolio",
+  "node": "v24.13.1",
+  "unit": {
+    "tests": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "original_core": {
+    "tests": 61,
+    "passed": 61,
+    "failed": 0
+  },
+  "static_http": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "browser": {
+    "startTime": "2026-12-13T10:46:27.184Z",
+    "duration": 124178.745,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "typescript": true,
+  "eslint": {
+    "errors": 0,
+    "warnings": 4
+  },
+  "physical_android_tested": false,
+  "production_contacted": false,
+  "customization_new_work_percent": 0,
+  "verified": true
+}
